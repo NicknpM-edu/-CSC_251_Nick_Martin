@@ -2,7 +2,7 @@
 @author: Nick Martin
 @date: 11/2/2026
 @purpose: show and complete dashboard operations
-@where i left off: finish all role paths, finish file updates
+@where i left off: finish all role paths, 
 */
 
 
@@ -163,7 +163,305 @@ public class Main {
                 
             }
             if(entry.equals("Dispatcher")){//make/change trips with full variables
+                while((!entry.equals("Leave"))){
+                    System.out.println("What would you like to see? \n [alter] trips, [create] trip, [Leave] program");
+                    entry = speak.nextLine();//receive id
+
+                    if(entry.equals("alter")){//iterate through trips and make list 
+                        ArrayList<Trip> assigned = new ArrayList<>();
+                        for (Trip trip : trips.values()) {
+
+                                System.out.println(trip.info());
+                                assigned.add(trip);
+                        }
+                        System.out.println("give the ID number of the trip you would like to alter");
+                        entry = speak.nextLine();//entry
+
+                                for (Trip trip : assigned){
+                                    if (trip.tripId == Integer.parseInt(entry)){
+                                        
+                                        
+                                        while(!(entry.equals("Exit"))){
+                                            
+                                            System.out.println("What would you like to alter? \n[origin], [destination], [departure], [arrival], [purpose], assigned [driverID], assigned [vehicleID], [status] \n or [Exit] to go back");
+                                            entry = speak.nextLine();//entry
+                                            if(entry.equals("origin")){
+                                                System.out.println("Enter new origin");
+                                                entry = speak.nextLine();//entry
+                                                trip.origin = entry;
+                                                System.out.println("origin succesfully updated");
+                                            }
+                                            if(entry.equals("destination")){
+                                                System.out.println("Enter new destination");
+                                                entry = speak.nextLine();//entry
+                                                trip.destination = entry;
+                                                System.out.println("destination succesfully updated");
+                                            }
+                                            if(entry.equals("departure")){
+                                                System.out.println("Enter new departure\nin xxxx(year)-xx(month)-xx(day) format");
+                                                entry = speak.nextLine();//entry
+                                                try{
+                                                trip.expDeparture = LocalDate.parse(entry);
+                                                System.out.println("departure succesfully updated");
+                                                }
+                                                catch(Exception e){
+                                                    System.out.println("Improper entry, format must be xxxx(year)-xx(month)-xx(day)");
+                                                }
+                                            }
+                                            if(entry.equals("arrival")){
+                                                System.out.println("Enter new arrival\nin xxxx(year)-xx(month)-xx(day) format");
+                                                entry = speak.nextLine();//entry
+                                                if(LocalDate.parse(entry).isAfter(trip.expDeparture)){
+                                                    try{
+                                                    trip.expArrival = LocalDate.parse(entry);
+                                                    System.out.println("arrival succesfully updated");
+                                                    }
+                                                    catch(Exception e){
+                                                        System.out.println("Improper entry, format must be xxxx(year)-xx(month)-xx(day)");
+                                                    }
+                                                }
+                                                else{
+                                                    System.out.println("Improper entry, arrival date must be after departure date");
+                                                }
+                                            }
+                                            if(entry.equals("purpose")){
+                                                System.out.println("Enter new purpose");
+                                                entry = speak.nextLine();//entry
+                                                trip.purpose = entry;
+                                                System.out.println("purpose succesfully updated");
+                                            }
+                                            if(entry.equals("driverID")){
+                                                System.out.println("Enter new driverID");
+                                                entry = speak.nextLine();//entry
                 
+                                                Driver driver = drivers.get(Integer.parseInt(entry));
+                                                if(driver != null){
+                                                    Boolean off = true;
+                                                    for(LocalDate isoff:driver.offTime){
+                                                        if(isoff.isBefore(trip.expDeparture) && isoff.isAfter(trip.expArrival)){
+                                                            off = false;
+                                                            
+                                                        }
+                                                        else{
+                                                            off = true;
+                                                            System.out.println("Cannot assign driver when driver is on offday");
+                                                        }
+                                                    }
+
+                                                    Boolean used = true;
+                                                    ArrayList<LocalDate[]> isSigned = new ArrayList<>();
+                                                    for (Trip triping : trips.values()) {
+                                                        if (triping.driverId == driver.empId){
+                                                            LocalDate[] a = {triping.expDeparture,triping.expArrival};
+                                                            isSigned.add(a);
+                                                        }
+                                                    }
+                                                    for(LocalDate[] using:isSigned){
+                                                        if(using[1].isBefore(trip.expDeparture) || using[0].isAfter(trip.expArrival)){
+                                                            used = false;
+                                                            
+                                                        }
+                                                        else{
+                                                            used = true;
+                                                            System.out.println("Cannot assign driver when driver is already on trip");
+                                                        }
+                                                    }
+                                                    if(!off && !used){
+                                                        trip.driverId = Integer.parseInt(entry);
+                                                        System.out.println("Driver succesfully updated");
+                                                    }
+                                                }
+                                            }
+
+                                            if(entry.equals("vehicleID")){
+                                                System.out.println("Enter new vehicleID");
+                                                entry = speak.nextLine();//entry
+                
+                                                Vehicle vehicle = vehicles.get(Integer.parseInt(entry));
+                                                if(vehicle != null){
+
+                                                    Boolean used = true;
+                                                    ArrayList<LocalDate[]> isSignedV = new ArrayList<>();
+                                                    for (Trip triping : trips.values()) {
+                                                        if (triping.vehicleId == vehicle.CompanyID){
+                                                            LocalDate[] a = {triping.expDeparture,triping.expArrival};
+                                                            isSignedV.add(a);
+                                                        }
+                                                    }
+                                                    for(LocalDate[] using:isSignedV){
+                                                        if(using[1].isBefore(trip.expDeparture) || using[0].isAfter(trip.expArrival)){
+                                                            used = false;
+                                                            
+                                                        }
+                                                        else{
+                                                            used = true;
+                                                            System.out.println("Cannot assign Vehicle is already on trip");
+                                                        }
+                                                    }
+                                                    if( !used){
+                                                        trip.vehicleId = Integer.parseInt(entry);
+                                                        System.out.println("Vehicle succesfully updated");
+                                                    }
+                                                }
+                                            }
+                                            if(entry.equals("status")){
+                                                System.out.println("Enter new status \n options are [delayed] [cancelled] [in-progress]");
+                                                entry = speak.nextLine();//entry
+                                                if(entry.equals("delayed")|| entry.equals("cancelled")|| entry.equals("in-progress")){
+                                                //delayed, in-progress, completed, cancelled
+                                                    trip.origin = entry;
+                                                    System.out.println("status succesfully updated");
+                                                }
+                                                else{
+                                                    System.out.println("Incorrect entry");
+                                                }
+                                            }
+                                            
+                                            
+
+                                        
+                                        }
+
+                                        
+                                    }
+                                }
+                            
+                    }
+                    if(entry.equals("create")){//iterate through trips and make list 
+                        ArrayList<Trip> assigned = new ArrayList<>();
+                        for (Trip trip : trips.values()) {
+
+                                assigned.add(trip);
+                        }
+                        Trip created = new Trip();
+                        created.tripId = assigned.get(assigned.size()-1).tripId + 1;
+                        System.out.println("Enter origin");
+                        entry = speak.nextLine();//entry
+                        created.origin = entry;
+                        System.out.println("origin succesfully added");
+
+                        System.out.println("Enter destination");
+                        entry = speak.nextLine();//entry
+                        created.destination = entry;
+                        System.out.println("destination succesfully added");
+
+                        System.out.println("Enter departure\nin xxxx(year)-xx(month)-xx(day) format");
+                        entry = speak.nextLine();//entry
+                        try{
+                            created.expDeparture = LocalDate.parse(entry);
+                            System.out.println("departure succesfully added");
+                        }
+                        catch(Exception e){
+                            System.out.println("Improper entry, format must be xxxx(year)-xx(month)-xx(day)");
+                        }
+
+                        System.out.println("Enter arrival\nin xxxx(year)-xx(month)-xx(day) format");
+                        entry = speak.nextLine();//entry
+                        if(LocalDate.parse(entry).isAfter(created.expDeparture)){
+                            try{
+                                created.expArrival = LocalDate.parse(entry);
+                                System.out.println("arrival succesfully added");
+                            }
+                            catch(Exception e){
+                                System.out.println("Improper entry, format must be xxxx(year)-xx(month)-xx(day)");
+                            }
+                        }
+                        else{
+                            System.out.println("Improper entry, arrival date must be after departure date");
+                        }
+
+                        System.out.println("Enter purpose");
+                        entry = speak.nextLine();//entry
+                        created.purpose = entry;
+                        System.out.println("purpose succesfully added");
+
+                        
+                        System.out.println("Enter driverID");
+                        entry = speak.nextLine();//entry
+                
+                        Driver driver = drivers.get(Integer.parseInt(entry));
+                        if(driver != null){
+                            Boolean off = true;
+                            for(LocalDate isoff:driver.offTime){
+                                if(isoff.isBefore(created.expDeparture) && isoff.isAfter(created.expArrival)){
+                                    off = false;
+                                                            
+                                }
+                                else{
+                                    off = true;
+                                    System.out.println("Cannot assign driver when driver is on offday");
+                                }
+                            }
+
+                            Boolean used = true;
+                            ArrayList<LocalDate[]> isSigned = new ArrayList<>();
+                            for (Trip triping : trips.values()) {
+                                if (triping.driverId == driver.empId){
+                                    LocalDate[] a = {triping.expDeparture,triping.expArrival};
+                                    isSigned.add(a);
+                                }
+                            }
+                            for(LocalDate[] using:isSigned){
+                                if(using[1].isBefore(created.expDeparture) || using[0].isAfter(created.expArrival)){
+                                    used = false;
+                                                            
+                                }
+                                else{
+                                    used = true;
+                                    System.out.println("Cannot assign driver when driver is already on trip");
+                                }
+                            }
+                            if(!off && !used){
+                                created.driverId = Integer.parseInt(entry);
+                                System.out.println("Driver succesfully updated");
+                            }
+                        }
+
+                        System.out.println("Enter vehicleID");
+                        entry = speak.nextLine();//entry
+                
+                        Vehicle vehicle = vehicles.get(Integer.parseInt(entry));
+                        if(vehicle != null){
+
+                            Boolean used = true;
+                            ArrayList<LocalDate[]> isSignedV = new ArrayList<>();
+                            for (Trip triping : trips.values()) {
+                                if (triping.vehicleId == vehicle.CompanyID){
+                                    LocalDate[] a = {triping.expDeparture,triping.expArrival};
+                                    isSignedV.add(a);
+                                }
+                            }
+                            for(LocalDate[] using:isSignedV){
+                                if(using[1].isBefore(created.expDeparture) || using[0].isAfter(created.expArrival)){
+                                    used = false;
+                                                            
+                                }
+                                else{
+                                    used = true;
+                                    System.out.println("Cannot assign Vehicle is already on trip");
+                                }
+                            }
+                            if( !used){
+                                created.vehicleId = Integer.parseInt(entry);
+                                System.out.println("Vehicle succesfully added");
+                            }
+                        }
+
+                        System.out.println("Enter status \n options are [delayed] [cancelled] [in-progress]");
+                        entry = speak.nextLine();//entry
+                        if(entry.equals("delayed")|| entry.equals("cancelled")|| entry.equals("in-progress")){
+                        //delayed, in-progress, completed, cancelled
+                            created.origin = entry;
+                            System.out.println("status succesfully added");
+                        }
+                        else{
+                            System.out.println("Incorrect entry");
+                        }
+
+                                
+                            
+                    }
+                }
             }
 
             if(entry.equals("Maintenance Supervisor")){//create/ change maintenaince variables, see vehicle reports, see repair expenses
@@ -363,7 +661,7 @@ public class Main {
                     for (Integer item : vehicle.maintHistory){
                         maintHis += item+".";
                     }
-                    bw.write(vehicle.CompanyID+","+vehicle.VIN+","+vehicle.licensePlate+","+vehicle.make+","+vehicle.model+","+vehicle.year+","+vehicle.type+","+vehicle.acquisitionDate+","+opStatus+","+vehicle.mileage+","+mileHist+","+require+","+maintHis+","+vehicle.scheduledMaint+","+vehicle.maintFrequencyDays+","+vehicle.maintFrequencyMiles+","+vehicle.maintFrequencyMode);
+                    bw.write(vehicle.CompanyID+","+vehicle.VIN+","+vehicle.licensePlate+","+vehicle.make+","+vehicle.model+","+vehicle.year+","+vehicle.type+","+vehicle.acquisitionDate+","+opStatus+","+vehicle.mileage+","+mileHist+","+require+","+reported+","+maintHis+","+vehicle.scheduledMaint+","+vehicle.maintFrequencyDays+","+vehicle.maintFrequencyMiles+","+vehicle.maintFrequencyMode);
                     bw.newLine();  // add line break
                 }
 
@@ -394,8 +692,23 @@ public class Main {
             }if (type == "trip"){//trip class
 
                 for (Trip trip : trips.values()) {
-                    
-                    bw.write(trip.tripId+","+trip.origin+","+trip.destination+","+trip.expDeparture+","+trip.expArrival+","+trip.purpose+","+trip.driverId+","+trip.vehicleId+","+trip.trueDeparture+","+trip.trueArrival+","+trip.status);
+                    //to prevent string = "null"
+                    String tdepart;
+                    if(trip.trueDeparture == null){
+                        tdepart = "";
+                    }
+                    else{
+                        tdepart = ""+trip.trueDeparture;
+                    }
+
+                    String tarrive;
+                    if(trip.trueArrival == null){
+                        tarrive = "";
+                    }
+                    else{
+                        tarrive = ""+trip.trueArrival;
+                    }
+                    bw.write(trip.tripId+","+trip.origin+","+trip.destination+","+trip.expDeparture+","+trip.expArrival+","+trip.purpose+","+trip.driverId+","+trip.vehicleId+","+tdepart+","+tarrive+","+trip.status);
                     bw.newLine();  // add line break
                 }
 
