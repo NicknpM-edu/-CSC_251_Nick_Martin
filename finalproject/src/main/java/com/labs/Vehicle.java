@@ -60,5 +60,35 @@ public void maintSchedule(LocalDate lastMaint){//change scheduled maintenance de
     }
 }
 
+public String info(){
+    
+                    //arraylist iterate to string
+String opStatus = "";
+for (String item : OperationalStatus){
+    opStatus += item+".";
+}
+//hashmap iterate to string
+String mileHist = "";
+for (Integer item : mileageHistory.keySet()){
+                        mileHist += item+"."+mileageHistory.get(item);
+                    }
+                    String require = "";
+                    for (String item : requirements){
+                        require += item+".";
+                    }
+                    String reported = "";
+                    for (Integer item : reports.keySet()){
+                        reported += item+"."+reports.get(item);
+                    }
+                    
+                    String maintHis = "";
+                    for (Integer item : maintHistory){
+                        maintHis += item+".";
+                    }
+                    return("ID: "+CompanyID+" VIN: "+VIN+" Liscense Plate: "+licensePlate+" Make: "+make+" Model: "+model+" Year: "+year+" Type: "+type+" Date Acquired: "+acquisitionDate+" Operational Status: "+opStatus+" Mileage: "+mileage+" Mileage History: "+mileHist+" Requirements: "+require+" Reports: "+reported+" Maintenance History: "+maintHis+" Next Scheduled Maintenance: "+scheduledMaint+" Frequency of days for Maintenance: "+maintFrequencyDays+" Frequency of miles for Maintenance: "+maintFrequencyMiles+" Auto Schedule Mode: "+maintFrequencyMode);
+    
+}
+
+
 
 }

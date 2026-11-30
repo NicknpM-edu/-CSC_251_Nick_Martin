@@ -24,6 +24,21 @@ ArrayList<LocalDate> offTime = new ArrayList<>();//each are a different day or t
 ArrayList<Integer> history = new ArrayList<>();//each are a different trip id they have been associated with
 
 
+public String info(){
+    String specials = "";
+    for(String thing:special){
+        specials+= thing+" ";
+    }
+    String off = "";
+    for(LocalDate thing:offTime){
+        off+= thing+" ";
+    }
+    String his = "";
+    for(Integer thing:history){
+        his+= thing+" ";
+    }
+    return "Name :"+name+" ID: "+empId+" Status: "+empStatus+" license ID: "+ licenseID+" Classification: "+ licenseClassification+" Expiration: "+licenseExpiration+" Special Qualifications: "+ specials+ " Days off: "+ off+" trip History IDs: "+his;
+}
 
 
 }

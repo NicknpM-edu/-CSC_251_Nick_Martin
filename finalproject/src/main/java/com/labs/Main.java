@@ -2,7 +2,7 @@
 @author: Nick Martin
 @date: 11/2/2026
 @purpose: show and complete dashboard operations
-@where i left off: finish all role paths, 
+@where i left off: testing/adding entries
 */
 
 
@@ -49,8 +49,13 @@ public class Main {
 
                 System.out.println("Please enter employee ID");
                 entry = speak.nextLine();//receive id
-                
-                Driver user = drivers.get(Integer.parseInt(entry));
+                Driver user = new Driver();
+                try{
+                    user= drivers.get(Integer.parseInt(entry));
+                }catch(Exception e){
+                    System.out.println("please input integer ID");
+                    continue;
+                }
 
                 while(user != null && (!entry.equals("Leave"))){
                     System.out.println("What would you like to see? \n review assigned [trips], [Leave] program");
@@ -465,13 +470,215 @@ public class Main {
             }
 
             if(entry.equals("Maintenance Supervisor")){//create/ change maintenaince variables, see vehicle reports, see repair expenses
-                
+                while((!entry.equals("Leave"))){
+                    System.out.println("What would you like to do? \n [alter] vehicle maintenaince schedules, [check] vehicle reports, see repair [costs], [Leave] program");
+                    entry = speak.nextLine();
+
+                    if(entry.equals("alter")){//ask for vehicle then offer change next sheduled maintenaince/frequency/mode
+                        System.out.println("enter Vehicle ID");
+                        entry = speak.nextLine();//receive id
+                        Integer Vid = null;
+                        try{
+                            Vid = Integer.parseInt(entry);
+                        }catch(Exception e){
+                             System.out.println("entry is not a number");
+                        }
+
+                        if(vehicles.containsKey(Vid)){
+                            Vehicle gotten = vehicles.get(Vid);
+
+                            while((!entry.equals("Back"))){
+                                System.out.println("What would you like to change for vehicle"+Vid+"? \n [next] scheduled maintenaince, Frequency [mode], Frequency of [days], Frequency of [miles], go [Back]");
+                                entry = speak.nextLine();
+                                if(entry.equals("next")){
+                                    System.out.println("enter date for next maintenaince \nin xxxx(year)-xx(month)-xx(day) format ");
+                                    entry = speak.nextLine();
+                                    try{
+                                        LocalDate next = LocalDate.parse(entry);
+                                        gotten.scheduledMaint = next;
+                                        System.out.println("scheduled maintenaince succesfully updated");
+                                    }
+                                    catch(Exception e){
+                                        System.out.println("improper entry, should be in xxxx(year)-xx(month)-xx(day) format");
+                                    }
+                                }
+                                else if(entry.equals("mode")){
+                                    System.out.println("enter setting for auto schedule [Days], [Miles], or [Both]");
+                                    entry = speak.nextLine();
+                                    if(entry.equals("Days") || entry.equals("Miles") || entry.equals("Both")){
+                                        gotten.maintFrequencyMode = entry;
+                                        System.out.println("auto schedule mode succesfully updated to "+ entry);
+                                    }
+                                    else{
+                                        System.out.println("entry is not a given option");
+                                    }
+                                }
+                                else if(entry.equals("days")){
+                                    System.out.println("enter number for frequency");
+                                    entry = speak.nextLine();
+                                    try{
+                                        Integer day = Integer.parseInt(entry);
+                                        gotten.maintFrequencyDays = day;
+                                        System.out.println("maintenaince frequency succesfully updated");
+                                    }
+                                    catch(Exception e){
+                                        System.out.println("improper entry, should be a number");
+                                    }
+                                }
+                                else if(entry.equals("miles")){
+                                    System.out.println("enter number for frequency");
+                                    entry = speak.nextLine();
+                                    try{
+                                        Integer mile = Integer.parseInt(entry);
+                                        gotten.maintFrequencyMiles = mile;
+                                        System.out.println("maintenaince frequency succesfully updated");
+                                    }
+                                    catch(Exception e){
+                                        System.out.println("improper entry, should be a number");
+                                    }
+                                }
+                                else{
+                                    System.out.println("entry is not an option");
+                                }
+                            }
+
+                        }
+                        else{
+                            System.out.println("ID not recognized");
+                        }
+                    }
+                    else if(entry.equals("check")){//print list of all vehicle reports
+                        for (Vehicle vehicle :vehicles.values()){
+                            System.out.println(vehicle.reports);
+                        }
+                    }
+                    else if(entry.equals("costs")){//print list of costs for each maintenance then total 
+                        Double totalTotal = 0.00;
+                        for (Maintenance maint :workOrders.values()){
+                            System.out.println(maint.maintId + maint.totalCost);
+                            totalTotal += maint.totalCost;
+                        }
+                        System.out.println("final Cost: $"+totalTotal);
+                    }
+                    else{
+                        System.out.println("that option doesn't exist");
+                    }
+
+                }
             }
             if(entry.equals("Maintenance Technician")){
-                
+                while((!entry.equals("Leave"))){
+                    System.out.println("What would you like to do? \n [report] repair, [Leave] program");
+                    entry = speak.nextLine();
+                    if(entry.equals("report")){//ask for vehicle then give formatted report
+                        System.out.println("enter Vehicle ID");
+                        entry = speak.nextLine();//receive id
+                        try{
+                            Integer Vid = Integer.parseInt(entry);
+
+                            if(vehicles.containsKey(Vid)){
+                                Vehicle gotten = vehicles.get(Vid);
+                                Boolean complete = false;
+
+                                while((!complete)){
+                                    Maintenance maint = new Maintenance();
+                                    maint.maintVehicle = Vid;//work vehicle
+                                    System.out.println("enter ID for workOrder");//work ID
+                                    entry = speak.nextLine();
+                                    try{
+                                        Integer workID = Integer.parseInt(entry);
+                                        if(workOrders.containsKey(workID)){
+                                            System.out.println("ID already exists");
+                                            continue;
+                                        }
+                                        else{
+                                            maint.maintId = workID;
+                                            System.out.println("enter date for workOrder\nin xxxx(year)-xx(month)-xx(day) format ");//work Day
+                                            entry = speak.nextLine();
+                                            try{
+                                                LocalDate workDay = LocalDate.parse(entry);
+                                                maint.maintDay = workDay;
+                                                System.out.println("cost of repairs");//work cost
+                                                entry = speak.nextLine();
+                                                try{
+                                                    Double workCost = Double.parseDouble(entry);
+                                                    maint.totalCost = workCost;
+
+                                                    System.out.println("repair notes");//work notes
+                                                    entry = speak.nextLine();
+                                                    maint.repairNotes = entry;
+
+                                                    System.out.println("Employee ID");//work ID
+                                                    entry = speak.nextLine();
+                                                    try{
+                                                        Integer workEmp = Integer.parseInt(entry);
+                                                        maint.empID = workEmp;
+
+                                                        System.out.println("Vehicle Repair report complete");//work ID
+                                                    }catch(Exception e){
+                                                        System.out.println("ID must be a number");
+                                                    }
+
+                                                }catch(Exception e){
+                                                    System.out.println("cost must be a number");
+                                                }
+                                            }
+                                            catch(Exception e){
+                                                System.out.println("ID must be in xxxx(year)-xx(month)-xx(day) format");
+                                            }
+                                        }
+                                    }catch(Exception e){
+                                        System.out.println("ID must be a number");
+                                    }
+
+                                }   
+
+                            }else{
+                                System.out.println("Vehicle ID does not exist in system");
+                            }
+
+                        }catch(Exception e){
+                             System.out.println("entry is not a number");
+                        }
+                    }
+                    else{
+                        System.out.println("that option doesn't exist");
+                    }
+
+                }
             }
             if(entry.equals("Fleet Manager")){
-                
+                while((!entry.equals("Leave"))){
+                    System.out.println("What would you like to do? \n observe list of [vehicles],list of [drivers], list of [trips], [expense] review, [Leave] program");
+                    entry = speak.nextLine();
+                    if(entry.equals("vehicles")){//print list of vehicles with information
+                    for (Vehicle veh :vehicles.values()){
+                            System.out.println(veh.info());
+                        }
+                    }
+                    else if(entry.equals("drivers")){//print list of drivers with information
+                    for (Driver dri :drivers.values()){
+                            System.out.println(dri.info());
+                        }
+                    }
+                    else if(entry.equals("trips")){//print list of trips with information
+                    for (Trip tri :trips.values()){
+                            System.out.println(tri.info());
+                        }
+                    }
+                    else if(entry.equals("expense")){//print list of costs for each repair then total 
+                    Double totalTotal = 0.00;
+                        for (Maintenance maint :workOrders.values()){
+                            System.out.println(maint.maintId + maint.totalCost);
+                            totalTotal += maint.totalCost;
+                        }
+                        System.out.println("final Cost: $"+totalTotal);
+                    }
+                    else{
+                        System.out.println("that option doesn't exist");
+                    }
+
+                }
             }
         }
 
