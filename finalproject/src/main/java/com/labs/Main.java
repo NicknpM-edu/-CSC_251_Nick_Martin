@@ -2,7 +2,7 @@
 @author: Nick Martin
 @date: 11/2/2026
 @purpose: show and complete dashboard operations
-@where i left off: testing/adding entries
+@where i left off: testing/adding entries,fix upload after dispatch route
 */
 
 
@@ -369,6 +369,7 @@ public class Main {
                             }
                             catch(Exception e){
                                 System.out.println("Improper entry, format must be xxxx(year)-xx(month)-xx(day)");
+                                continue;
                             }
                         }
                         else{
@@ -414,11 +415,13 @@ public class Main {
                                 else{
                                     used = true;
                                     System.out.println("Cannot assign driver when driver is already on trip");
+                                    break;
                                 }
                             }
                             if(!off && !used){
                                 created.driverId = Integer.parseInt(entry);
                                 System.out.println("Driver succesfully updated");
+                                continue;
                             }
                         }
 
@@ -434,6 +437,7 @@ public class Main {
                                 if (triping.vehicleId == vehicle.CompanyID){
                                     LocalDate[] a = {triping.expDeparture,triping.expArrival};
                                     isSignedV.add(a);
+                                    break;
                                 }
                             }
                             for(LocalDate[] using:isSignedV){
@@ -444,6 +448,7 @@ public class Main {
                                 else{
                                     used = true;
                                     System.out.println("Cannot assign Vehicle is already on trip");
+                                    break;
                                 }
                             }
                             if( !used){
@@ -457,13 +462,15 @@ public class Main {
                         if(entry.equals("delayed")|| entry.equals("cancelled")|| entry.equals("in-progress")){
                         //delayed, in-progress, completed, cancelled
                             created.origin = entry;
+                            
                             System.out.println("status succesfully added");
                         }
                         else{
                             System.out.println("Incorrect entry");
+                            continue;
                         }
 
-                                
+                        trips.put(created.tripId,created);
                             
                     }
                 }
@@ -748,16 +755,16 @@ public class Main {
                     newvehicle.reports = reportses;
 
                     //maint section
-                    System.out.println(itemRay[13]);
                     if(itemRay[13].split(".").length > 1){
                     for (String item : itemRay[13].split(".")){
                         newvehicle.maintHistory.add(Integer.parseInt(item));
                     }
                     }
-                    newvehicle.scheduledMaint = LocalDate.parse(itemRay[14]);
-                    newvehicle.maintFrequencyDays = Integer.parseInt(itemRay[15]);
-                    newvehicle.maintFrequencyMiles = Integer.parseInt(itemRay[16]);
-                    newvehicle.maintFrequencyMode = itemRay[17];
+                    newvehicle.lastMaint = LocalDate.parse(itemRay[14]);
+                    newvehicle.scheduledMaint = LocalDate.parse(itemRay[15]);
+                    newvehicle.maintFrequencyDays = Integer.parseInt(itemRay[16]);
+                    newvehicle.maintFrequencyMiles = Integer.parseInt(itemRay[17]);
+                    newvehicle.maintFrequencyMode = itemRay[18];
 
                     vehicles.put(newvehicle.CompanyID,newvehicle);//add to hashmap
                     
