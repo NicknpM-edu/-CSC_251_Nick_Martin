@@ -1,1 +1,69 @@
-2,2005-11-12,2,300.0,oil change
+512,2026-09-02,1003,864.0,"Passenger emergency intercom test
+513,2026-10-19,1012,901.5,"Cargo bay latch calibration
+514,2026-07-17,1001,938.0,"Front axle alignment
+515,2026-03-24,1004,975.5,"Mobile charging port hinge repair
+516,2025-08-13,1007,1012.0,"Bulkhead door roller replacement
+517,2026-04-04,1013,1049.5,"Automated tool rack weight sensor calibration
+518,2026-05-17,1006,1086.0,"Passenger emergency intercom test
+519,2026-11-01,1002,1123.5,"Sidewalk LiDAR lens cleaning
+520,2026-03-14,1014,1160.0,"Cargo bay latch calibration
+521,2026-02-23,1015,1197.5,"HD LiDAR dome calibration
+522,2026-10-10,1005,1234.0,"Front axle alignment
+523,2026-08-14,1008,1271.5,"Front axle alignment
+524,2026-10-25,1009,1308.0,"Mobile charging port hinge repair
+525,2026-12-01,1003,1345.5,"Active bay service: rear lidar sensor fault and wheelchair ramp hydraulic leak"
+526,2026-12-02,1010,1382.0,"Active bay service: side radar housing cracked and auxiliary battery voltage low"
+527,2026-08-07,1011,1419.5,"Front axle alignment
+528,2026-10-15,1001,1456.0,"Tire tread rotation
+529,2026-06-22,1004,343.5,"360-degree camera array calibration
+530,2025-11-11,1007,380.0,"Cargo floor load cell calibration
+531,2026-08-15,1006,417.5,"Bidirectional steering alignment
+532,2026-11-18,1012,454.0,"Sidewalk LiDAR lens cleaning
+533,2026-07-03,1013,491.5,"Mobile charging port hinge repair
+534,2026-06-12,1014,528.0,"Sidewalk LiDAR lens cleaning
+535,2026-05-24,1015,565.5,"Front axle alignment
+536,2026-11-12,1008,602.0,"Tire tread rotation
+537,2025-07-16,1016,639.5,"ADA wheelchair ramp hydraulic service
+538,2026-08-01,1017,676.0,"ADA wheelchair ramp hydraulic service
+539,2026-11-05,1011,713.5,"Tire tread rotation
+540,2026-06-04,1018,750.0,"Automated cargo locker solenoid repair
+541,2026-09-20,1004,787.5,"Automated tool rack weight sensor calibration
+542,2026-02-09,1007,824.0,"Automated cargo locker solenoid repair
+543,2026-08-10,1019,861.5,"Automated cargo locker solenoid repair
+544,2026-07-20,1020,898.0,"Automated tool rack weight sensor calibration
+545,2026-10-01,1013,935.5,"360-degree camera array calibration
+546,2026-09-10,1014,972.0,"Thermal compartment diagnostics
+547,2026-08-22,1015,1009.5,"Tire tread rotation
+548,2025-10-14,1016,1046.0,"Passenger emergency intercom test
+549,2026-10-30,1017,1083.5,"Passenger emergency intercom test
+550,2026-05-10,1007,1120.0,"Bulkhead door roller replacement
+551,2026-09-02,1018,1157.5,"Bulkhead door roller replacement
+552,2026-11-08,1019,1194.0,"Bulkhead door roller replacement
+553,2026-10-18,1020,1231.5,"Mobile charging port hinge repair
+554,2026-07-18,1021,1268.0,"HD LiDAR dome calibration
+555,2026-11-20,1015,1305.5,"HD LiDAR dome calibration
+556,2026-01-12,1016,1342.0,"Bidirectional steering alignment
+557,2026-03-02,1022,1379.5,"Automated tool rack weight sensor calibration
+558,2026-12-01,1018,1416.0,"Active bay service: locker 4 solenoid burned out and front right cv joint clicking"
+559,2026-11-15,1021,1453.5,"Front axle alignment
+560,2026-05-31,1022,340.0,"Mobile charging port hinge repair
+561,2026-04-12,1016,377.5,"ADA wheelchair ramp hydraulic service
+562,2025-09-08,1023,414.0,"ADA wheelchair ramp hydraulic service
+563,2026-08-29,1022,451.5,"360-degree camera array calibration
+564,2025-12-07,1023,488.0,"Passenger emergency intercom test
+565,2026-08-24,1024,525.5,"Automated cargo locker solenoid repair
+566,2026-03-07,1023,562.0,"Bidirectional steering alignment
+567,2026-11-22,1024,599.5,"Bulkhead door roller replacement
+568,2026-06-05,1023,636.0,"ADA wheelchair ramp hydraulic service
+569,2026-11-28,1025,673.5,"HD LiDAR dome calibration
+501,2026-04-18,1001,457.5,"HD LiDAR dome calibration
+502,2026-09-02,1002,494.0,"Cargo bay latch calibration
+503,2026-06-04,1003,531.5,"ADA wheelchair ramp hydraulic service
+504,2025-12-24,1004,568.0,"Automated tool rack weight sensor calibration
+505,2026-06-12,1005,605.5,"HD LiDAR dome calibration
+506,2026-02-16,1006,642.0,"ADA wheelchair ramp hydraulic service
+507,2025-05-15,1007,679.5,"Automated cargo locker solenoid repair
+508,2026-05-16,1008,716.0,"HD LiDAR dome calibration
+509,2026-07-27,1009,753.5,"Automated tool rack weight sensor calibration
+510,2026-10-03,1010,790.0,"Cargo bay latch calibration
+511,2026-05-09,1011,827.5,"HD LiDAR dome calibration

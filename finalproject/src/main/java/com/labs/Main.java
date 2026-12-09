@@ -2,7 +2,7 @@
 @author: Nick Martin
 @date: 11/2/2026
 @purpose: show and complete dashboard operations
-@where i left off: testing/adding entries,fix upload after dispatch route
+@where i left off: testing/adding entries
 */
 
 
@@ -706,7 +706,7 @@ public class Main {
             while ((line = br.readLine()) != null) {// go line by line
             
                 
-                String[] itemRay = line.split(",",-1);//comma seperated
+                String[] itemRay = line.split(",");//comma seperated
                 
                 
                     //turn line into specified class
@@ -721,15 +721,14 @@ public class Main {
                     newvehicle.year = itemRay[5];
                     newvehicle.type = itemRay[6];
                     newvehicle.acquisitionDate = LocalDate.parse(itemRay[7]);
-                    for (String item : itemRay[8].split(".")){
-                        newvehicle.OperationalStatus.add(item);
-                    }
+                    newvehicle.OperationalStatus = itemRay[8];
+                    
                     newvehicle.mileage = Integer.parseInt(itemRay[9]);
 
-                    String[] mileged = itemRay[10].split(".");
+                    String[] mileged = itemRay[10].split("[.]");
                     HashMap<Integer, Integer> mileges = new HashMap<>();
                     if(mileged.length > 1){
-                    for(int i = 0;i<=(mileged.length);i++){
+                    for(int i = 0;i<(mileged.length-1);i++){
                         if((i%2) == 0){
                             mileges.put(Integer.parseInt(mileged[i]),Integer.parseInt(mileged[i+1]));
                         }
@@ -737,16 +736,16 @@ public class Main {
                     }
                     newvehicle.mileageHistory = mileges;
 
-                    if(itemRay[11].split(".").length > 1){
-                    for (String item : itemRay[11].split(".")){
+                    if(itemRay[11].split("[.]").length > 1){
+                    for (String item : itemRay[11].split("[.]")){
                         newvehicle.requirements.add(item);
                     }
                     }
                     //turn itemray[12] into hashmap
-                    String[] reportsed = itemRay[12].split(".");
+                    String[] reportsed = itemRay[12].split("[.]");
                     HashMap<Integer, String> reportses = new HashMap<>();
                     if(reportsed.length > 1){
-                    for(int i = 0;i<=(reportsed.length);i++){
+                    for(int i = 0;i<(reportsed.length);i++){
                         if((i%2) == 0){
                             reportses.put(Integer.parseInt(reportsed[i]),reportsed[i+1]);
                         }
@@ -755,8 +754,8 @@ public class Main {
                     newvehicle.reports = reportses;
 
                     //maint section
-                    if(itemRay[13].split(".").length > 1){
-                    for (String item : itemRay[13].split(".")){
+                    if(itemRay[13].split("[.]").length > 1){
+                    for (String item : itemRay[13].split("[.]")){
                         newvehicle.maintHistory.add(Integer.parseInt(item));
                     }
                     }
@@ -778,18 +777,18 @@ public class Main {
                     newdriver.licenseID = itemRay[3];
                     newdriver.licenseClassification = itemRay[4];
                     newdriver.licenseExpiration = LocalDate.parse(itemRay[5]);
-                    for (String item : itemRay[6].split(".")){
+                    for (String item : itemRay[6].split("[.]")){
                         newdriver.special.add(item);
                     }
-                    if((itemRay[7].split(".")).length > 1){//prevent parse error if empty
-                        for (String item : itemRay[7].split(".")){
+                    if((itemRay[7].split("[.]")).length > 1){//prevent parse error if empty
+                        for (String item : itemRay[7].split("[.]")){
                             
                                 newdriver.offTime.add(LocalDate.parse(item));
                                 
                         }
                     }
-                    if((itemRay[7].split(".")).length > 1){//prevent parse error if empty
-                    for (String item : itemRay[8].split(".")){
+                    if((itemRay[7].split("[.]")).length > 1){//prevent parse error if empty
+                    for (String item : itemRay[8].split("[.]")){
                         newdriver.history.add(Integer.parseInt(item));
                     }
                     }
@@ -853,14 +852,11 @@ public class Main {
 
                 for (Vehicle vehicle : vehicles.values()) {
                     //arraylist iterate to string
-                    String opStatus = "";
-                    for (String item : vehicle.OperationalStatus){
-                        opStatus += item+".";
-                    }
+                    
                     //hashmap iterate to string
                     String mileHist = "";
                     for (Integer item : vehicle.mileageHistory.keySet()){
-                        mileHist += item+"."+vehicle.mileageHistory.get(item);
+                        mileHist += item+"."+vehicle.mileageHistory.get(item)+",";
                     }
                     String require = "";
                     for (String item : vehicle.requirements){
@@ -875,7 +871,7 @@ public class Main {
                     for (Integer item : vehicle.maintHistory){
                         maintHis += item+".";
                     }
-                    bw.write(vehicle.CompanyID+","+vehicle.VIN+","+vehicle.licensePlate+","+vehicle.make+","+vehicle.model+","+vehicle.year+","+vehicle.type+","+vehicle.acquisitionDate+","+opStatus+","+vehicle.mileage+","+mileHist+","+require+","+reported+","+maintHis+","+vehicle.scheduledMaint+","+vehicle.maintFrequencyDays+","+vehicle.maintFrequencyMiles+","+vehicle.maintFrequencyMode);
+                    bw.write(vehicle.CompanyID+","+vehicle.VIN+","+vehicle.licensePlate+","+vehicle.make+","+vehicle.model+","+vehicle.year+","+vehicle.type+","+vehicle.acquisitionDate+","+vehicle.OperationalStatus+","+vehicle.mileage+","+mileHist+","+require+","+reported+","+maintHis+","+vehicle.scheduledMaint+","+vehicle.maintFrequencyDays+","+vehicle.maintFrequencyMiles+","+vehicle.maintFrequencyMode);
                     bw.newLine();  // add line break
                 }
 
@@ -895,7 +891,7 @@ public class Main {
                     }
                     String tripHist = "";
                     for (Integer item : driver.history){
-                        off += item+".";
+                        tripHist += item+".";
                     }
                     
                     bw.write(driver.empId+","+driver.name+","+driver.empStatus+","+driver.licenseID+","+driver.licenseClassification+","+driver.licenseExpiration+","+spec+","+off+","+tripHist);

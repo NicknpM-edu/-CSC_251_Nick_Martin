@@ -21,7 +21,7 @@ String model;
 String year;
 String type;
 LocalDate acquisitionDate;
-ArrayList<String> OperationalStatus = new ArrayList<>();//[1] is status(operational, maintenance, retired, unavailable), any after are "outstanding safety restrictions or maintenance requirements"
+String OperationalStatus;//[1] is status(operational, maintenance, retired, unavailable), any after are "outstanding safety restrictions or maintenance requirements"
 Integer mileage;// have the ability to keep history somehow
 HashMap<Integer, Integer> mileageHistory = new HashMap<>();;// have the ability to keep history somehow
 ArrayList<String> requirements = new ArrayList<>();//each are a different requirement or equipment for operation
@@ -63,10 +63,8 @@ public void maintSchedule(LocalDate lastMaint){//change scheduled maintenance de
 public String info(){
     
                     //arraylist iterate to string
-String opStatus = "";
-for (String item : OperationalStatus){
-    opStatus += item+".";
-}
+
+
 //hashmap iterate to string
 String mileHist = "";
 for (Integer item : mileageHistory.keySet()){
@@ -85,7 +83,7 @@ for (Integer item : mileageHistory.keySet()){
                     for (Integer item : maintHistory){
                         maintHis += item+".";
                     }
-                    return("ID: "+CompanyID+" VIN: "+VIN+" Liscense Plate: "+licensePlate+" Make: "+make+" Model: "+model+" Year: "+year+" Type: "+type+" Date Acquired: "+acquisitionDate+" Operational Status: "+opStatus+" Mileage: "+mileage+" Mileage History: "+mileHist+" Requirements: "+require+" Reports: "+reported+" Maintenance History: "+maintHis+" Next Scheduled Maintenance: "+scheduledMaint+" Frequency of days for Maintenance: "+maintFrequencyDays+" Frequency of miles for Maintenance: "+maintFrequencyMiles+" Auto Schedule Mode: "+maintFrequencyMode);
+                    return("ID: "+CompanyID+" VIN: "+VIN+" Liscense Plate: "+licensePlate+" Make: "+make+" Model: "+model+" Year: "+year+" Type: "+type+" Date Acquired: "+acquisitionDate+" Operational Status: "+OperationalStatus+" Mileage: "+mileage+" Mileage History: "+mileHist+" Requirements: "+require+" Reports: "+reported+" Maintenance History: "+maintHis+" Next Scheduled Maintenance: "+scheduledMaint+" Frequency of days for Maintenance: "+maintFrequencyDays+" Frequency of miles for Maintenance: "+maintFrequencyMiles+" Auto Schedule Mode: "+maintFrequencyMode);
     
 }
 

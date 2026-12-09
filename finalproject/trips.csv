@@ -1,1 +1,100 @@
-3,ilinois,ohio,2005-11-12,2005-11-12,carry,5,2,,,in-progress
+901,High Point Industrial Park,Rocky Mount Distribution Center,2026-11-16,2026-11-16,Regional Transportation,2001,1001,2026-11-16,2026-11-16,completed
+902,Raleigh Distribution Center,Greensboro Freight Hub,2026-11-15,2026-11-15,Regional Transportation,2001,1001,2026-11-15,2026-11-15,completed
+903,Charlotte Freight Terminal,Winston-Salem Logistics Hub,2026-11-14,2026-11-14,Regional Transportation,2001,1001,2026-11-14,2026-11-14,completed
+904,Chapel Hill Micro-Hub,Franklin Street Commercial Zone,2026-11-13,2026-11-13,Commercial Delivery,2002,1002,2026-11-13,2026-11-13,completed
+905,Southern Pines Depot,Pinehurst Village Drop-Off,2026-11-12,2026-11-12,Commercial Delivery,2002,1002,2026-11-12,2026-11-12,completed
+906,Raleigh Micro-Hub,Downtown Raleigh Retail Zone,2026-12-09,2026-12-09,Commercial Delivery,2002,1002,,,in-progress
+907,RDU Airport Terminal 2,Research Triangle Park Transit Hub,2026-11-19,2026-11-19,Regional Transportation,2003,1003,2026-11-19,2026-11-19,completed
+908,Charlotte Uptown Station,University City Campus Loop,2026-12-09,2026-12-09,Regional Transportation,2003,1003,,,cancelled
+909,Durham Service Hub,RTP Charging Station Node 08,2026-12-24,2026-12-24,Field Service Call,2004,1004,,,cancelled
+910,Greensboro Service Bay,High Point Logistics Relay,2026-11-07,2026-11-07,Field Service Call,2004,1004,2026-11-07,2026-11-07,completed
+911,Charlotte Maintenance Annex,Concord Micro-Hub 03,2026-11-06,2026-11-06,Field Service Call,2004,1004,2026-11-06,2026-11-06,completed
+912,High Point Industrial Park,Rocky Mount Distribution Center,2026-11-05,2026-11-05,Regional Transportation,2005,1005,2026-11-05,2026-11-05,completed
+913,Raleigh Distribution Center,Greensboro Freight Hub,2026-11-04,2026-11-04,Regional Transportation,2005,1005,2026-11-04,2026-11-04,completed
+914,RDU Airport Terminal 2,Research Triangle Park Transit Hub,2026-07-31,2026-07-31,Regional Transportation,2006,1006,2026-07-31,2026-07-31,completed
+915,Charlotte Uptown Station,University City Campus Loop,2026-07-30,2026-07-30,Regional Transportation,2006,1006,2026-07-30,2026-07-30,completed
+916,Southern Pines Depot,Pinehurst Village Drop-Off,2026-04-25,2026-04-25,Commercial Delivery,2007,1007,2026-04-25,2026-04-25,completed
+917,Raleigh Micro-Hub,Downtown Raleigh Retail Zone,2026-04-24,2026-04-24,Commercial Delivery,2007,1007,2026-04-24,2026-04-24,completed
+918,Durham I-85 Corridor Hub,Asheville Freight Depot,2026-12-18,2026-12-18,Regional Transportation,2001,1008,,,delayed
+919,High Point Industrial Park,Rocky Mount Distribution Center,2026-12-20,2026-12-20,Regional Transportation,2005,1008,,,cancelled
+920,Raleigh Distribution Center,Greensboro Freight Hub,2026-12-07,2026-12-07,Regional Transportation,2005,1008,2026-12-07,2026-12-07,completed
+921,Charlotte Maintenance Annex,Concord Micro-Hub 03,2026-12-05,2026-12-05,Field Service Call,2008,1009,2026-12-05,2026-12-05,completed
+922,Southern Pines Depot,Aberdeen Telemetry Relay,2026-12-04,2026-12-04,Field Service Call,2008,1009,2026-12-04,2026-12-04,completed
+923,Burlington Freight Cross-Dock,Chapel Hill Supply Hub,2026-11-20,2026-11-20,Commercial Delivery,2009,1010,2026-11-20,2026-11-20,completed
+924,Fayetteville Logistics Hub,Southern Pines Regional Depot,2026-12-09,2026-12-09,Commercial Delivery,2009,1010,,,cancelled
+925,Durham I-85 Corridor Hub,Asheville Freight Depot,2026-12-02,2026-12-02,Regional Transportation,2010,1011,2026-12-02,2026-12-02,completed
+926,High Point Industrial Park,Rocky Mount Distribution Center,2026-12-09,2026-12-09,Regional Transportation,2010,1011,,,in-progress
+927,Southern Pines Depot,Pinehurst Village Drop-Off,2026-12-08,2026-12-08,Commercial Delivery,2002,1012,,,in-progress
+928,Raleigh Micro-Hub,Downtown Raleigh Retail Zone,2026-12-14,2026-12-14,Commercial Delivery,2002,1012,,,delayed
+929,Burlington Freight Cross-Dock,Chapel Hill Supply Hub,2026-12-16,2026-12-16,Commercial Delivery,2002,1012,,,cancelled
+930,Durham Service Hub,RTP Charging Station Node 08,2026-11-27,2026-11-27,Field Service Call,2004,1013,2026-11-27,2026-11-27,completed
+931,Greensboro Service Bay,High Point Logistics Relay,2026-11-26,2026-11-26,Field Service Call,2004,1013,2026-11-26,2026-11-26,completed
+932,Chapel Hill Micro-Hub,Franklin Street Commercial Zone,2026-08-26,2026-08-26,Commercial Delivery,2009,1014,2026-08-26,2026-08-26,completed
+933,Southern Pines Depot,Pinehurst Village Drop-Off,2026-08-25,2026-08-25,Commercial Delivery,2009,1014,2026-08-25,2026-08-25,completed
+934,Charlotte Freight Terminal,Winston-Salem Logistics Hub,2026-11-23,2026-11-23,Regional Transportation,2010,1015,2026-11-23,2026-11-23,completed
+935,Wilmington Port Annex,Fayetteville Cargo Terminal,2026-11-21,2026-11-22,Regional Transportation,2010,1015,2026-11-21,2026-11-22,completed
+936,Durham I-85 Corridor Hub,Asheville Freight Depot,2026-12-08,2026-12-08,Regional Transportation,2010,1015,,,in-progress
+937,Chapel Hill Transit Hub,UNC Campus South Loop,2026-03-28,2026-03-28,Regional Transportation,2011,1016,2026-03-28,2026-03-28,completed
+938,Durham Station,Duke Medical Center Transit Plaza,2026-03-27,2026-03-27,Regional Transportation,2011,1016,2026-03-27,2026-03-27,completed
+939,Charlotte Uptown Station,University City Campus Loop,2026-12-12,2026-12-12,Regional Transportation,2003,1017,,,cancelled
+940,Greensboro Transit Center,Piedmont Triad Airport,2026-11-17,2026-11-17,Regional Transportation,2003,1017,2026-11-17,2026-11-17,completed
+941,Charlotte Regional Sortation,Gastonia Distribution Annex,2026-11-19,2026-11-19,Commercial Delivery,2012,1018,2026-11-19,2026-11-19,completed
+942,Durham Innovation District,Ninth Street Delivery Loop,2026-12-09,2026-12-09,Commercial Delivery,2012,1018,,,cancelled
+943,Chapel Hill Micro-Hub,Franklin Street Commercial Zone,2026-11-14,2026-11-14,Commercial Delivery,2012,1019,2026-11-14,2026-11-14,completed
+944,Southern Pines Depot,Pinehurst Village Drop-Off,2026-11-13,2026-11-13,Commercial Delivery,2012,1019,2026-11-13,2026-11-13,completed
+945,Charlotte Maintenance Annex,Concord Micro-Hub 03,2026-11-12,2026-11-12,Field Service Call,2008,1020,2026-11-12,2026-11-12,completed
+946,Southern Pines Depot,Aberdeen Telemetry Relay,2026-12-09,2026-12-09,Field Service Call,2008,1020,,,in-progress
+947,Raleigh Distribution Center,Greensboro Freight Hub,2026-12-09,2026-12-09,Regional Transportation,2013,1021,,,in-progress
+948,Charlotte Freight Terminal,Winston-Salem Logistics Hub,2026-12-21,2026-12-21,Regional Transportation,2013,1021,,,delayed
+949,Southern Pines Depot,Aberdeen Telemetry Relay,2026-08-14,2026-08-14,Field Service Call,2014,1022,2026-08-14,2026-08-14,completed
+950,Raleigh Fleet Depot,Cary Automated Locker Bank 14,2026-08-13,2026-08-13,Field Service Call,2014,1022,2026-08-13,2026-08-13,completed
+951,Durham Station,Duke Medical Center Transit Plaza,2026-05-21,2026-05-21,Regional Transportation,2011,1023,2026-05-21,2026-05-21,completed
+952,RDU Airport Terminal 2,Research Triangle Park Transit Hub,2026-05-20,2026-05-20,Regional Transportation,2011,1023,2026-05-20,2026-05-20,completed
+953,Cary Depot,Morrisville Tech Park,2026-11-04,2026-11-04,Commercial Delivery,2015,1024,2026-11-04,2026-11-04,completed
+954,Chapel Hill Micro-Hub,Franklin Street Commercial Zone,2026-11-03,2026-11-03,Commercial Delivery,2015,1024,2026-11-03,2026-11-03,completed
+955,Wilmington Port Annex,Fayetteville Cargo Terminal,2026-11-02,2026-11-03,Regional Transportation,2013,1025,2026-11-02,2026-11-03,completed
+956,Durham I-85 Corridor Hub,Asheville Freight Depot,2026-12-08,2026-12-08,Regional Transportation,2013,1025,,,in-progress
+957,Raleigh Fleet Depot,Cary Automated Locker Bank 14,2026-12-08,2026-12-08,Field Service Call,2008,1020,,,in-progress
+958,RDU Airport Terminal 2,Research Triangle Park Transit Hub,2026-12-16,2026-12-16,Regional Transportation,2003,1017,,,delayed
+959,Charlotte Regional Sortation,Gastonia Distribution Annex,2026-12-19,2026-12-19,Commercial Delivery,2015,1024,,,cancelled
+960,Durham I-85 Corridor Hub,Asheville Freight Depot,2026-12-07,2026-12-07,Regional Transportation,2001,1021,2026-12-07,2026-12-07,completed
+961,Southern Pines Depot,Pinehurst Village Drop-Off,2026-12-06,2026-12-06,Commercial Delivery,2009,1002,2026-12-06,2026-12-06,completed
+962,Southern Pines Depot,Aberdeen Telemetry Relay,2026-12-05,2026-12-05,Field Service Call,2004,1004,2026-12-05,2026-12-05,completed
+963,RDU Airport Terminal 2,Research Triangle Park Transit Hub,2026-12-04,2026-12-04,Regional Transportation,2003,1017,2026-12-04,2026-12-04,completed
+964,Raleigh Micro-Hub,Downtown Raleigh Retail Zone,2026-12-02,2026-12-02,Commercial Delivery,2012,1024,2026-12-02,2026-12-02,completed
+965,Wilmington Port Annex,Fayetteville Cargo Terminal,2026-12-01,2026-12-02,Regional Transportation,2005,1025,2026-12-01,2026-12-02,completed
+966,Durham Innovation District,Ninth Street Delivery Loop,2026-12-07,2026-12-07,Commercial Delivery,2002,1002,,,in-progress
+967,Charlotte Maintenance Annex,Concord Micro-Hub 03,2026-12-07,2026-12-07,Field Service Call,2008,1013,,,in-progress
+968,RDU Airport Terminal 2,Research Triangle Park Transit Hub,2026-12-13,2026-12-13,Regional Transportation,2003,1017,,,delayed
+969,Cary Depot,Morrisville Tech Park,2026-12-14,2026-12-14,Commercial Delivery,2015,1024,,,cancelled
+970,Wilmington Port Annex,Fayetteville Cargo Terminal,2026-11-27,2026-11-28,Regional Transportation,2010,1005,2026-11-27,2026-11-28,completed
+971,Charlotte Regional Sortation,Gastonia Distribution Annex,2026-11-26,2026-11-26,Commercial Delivery,2009,1012,2026-11-26,2026-11-26,completed
+972,Southern Pines Depot,Aberdeen Telemetry Relay,2026-11-25,2026-11-25,Field Service Call,2004,1004,2026-11-25,2026-11-25,completed
+973,Charlotte Freight Terminal,Winston-Salem Logistics Hub,2026-12-09,2026-12-09,Regional Transportation,2001,1001,,,in-progress
+974,Durham Service Hub,RTP Charging Station Node 08,2026-12-09,2026-12-09,Field Service Call,2004,1004,,,in-progress
+975,Wilmington Port Annex,Fayetteville Cargo Terminal,2026-12-09,2026-12-09,Regional Transportation,2010,1015,,,in-progress
+976,Charlotte Freight Terminal,Winston-Salem Logistics Hub,2026-12-11,2026-12-11,Regional Transportation,2005,1005,,,delayed
+977,High Point Industrial Park,Rocky Mount Distribution Center,2026-12-11,2026-12-11,Regional Transportation,2001,1008,,,delayed
+978,Southern Pines Depot,Aberdeen Telemetry Relay,2026-12-11,2026-12-11,Field Service Call,2008,1009,,,delayed
+979,Charlotte Freight Terminal,Winston-Salem Logistics Hub,2026-12-12,2026-12-12,Regional Transportation,2010,1011,,,cancelled
+980,Chapel Hill Micro-Hub,Franklin Street Commercial Zone,2026-12-11,2026-12-11,Commercial Delivery,2009,1012,,,delayed
+981,Durham Service Hub,RTP Charging Station Node 08,2026-12-12,2026-12-12,Field Service Call,2004,1013,,,delayed
+982,Durham I-85 Corridor Hub,Asheville Freight Depot,2026-12-13,2026-12-13,Regional Transportation,2010,1015,,,delayed
+983,Chapel Hill Transit Hub,UNC Campus South Loop,2026-12-11,2026-12-11,Regional Transportation,2003,1017,,,delayed
+984,Raleigh Fulfillment Center,Durham Consolidation Hub,2026-12-11,2026-12-11,Commercial Delivery,2012,1019,,,cancelled
+985,Charlotte Maintenance Annex,Concord Micro-Hub 03,2026-12-12,2026-12-12,Field Service Call,2008,1020,,,delayed
+986,Charlotte Freight Terminal,Winston-Salem Logistics Hub,2026-12-11,2026-12-11,Regional Transportation,2013,1021,,,delayed986
+987,Charlotte Regional Sortation,Gastonia Distribution Annex,2026-12-12,2026-12-12,Commercial Delivery,2015,1024,,,delayed
+988,Durham I-85 Corridor Hub,Asheville Freight Depot,2026-12-11,2026-12-12,Regional Transportation,2013,1025,,,delayed
+989,Wilmington Port Annex,Fayetteville Cargo Terminal,2026-11-16,2026-11-16,Regional Transportation,2001,1001,2026-11-16,2026-11-16,completed
+990,Durham Innovation District,Ninth Street Delivery Loop,2026-11-16,2026-11-16,Commercial Delivery,2002,1002,2026-11-16,2026-11-16,completed
+991,Raleigh Fleet Depot,Cary Automated Locker Bank 14,2026-11-16,2026-11-16,Field Service Call,2004,1004,2026-11-16,2026-11-16,completed
+992,Raleigh Distribution Center,Greensboro Freight Hub,2026-11-16,2026-11-16,Regional Transportation,2005,1005,2026-11-16,2026-11-16,completed
+993,Charlotte Freight Terminal,Winston-Salem Logistics Hub,2026-11-16,2026-11-16,Regional Transportation,2001,1008,2026-11-17,2026-11-17,completed
+994,Greensboro Service Bay,High Point Logistics Relay,2026-11-16,2026-11-16,Field Service Call,2008,1009,2026-11-16,2026-11-16,completed
+995,Wilmington Port Annex,Fayetteville Cargo Terminal,2026-11-16,2026-11-17,Regional Transportation,2010,1011,2026-11-16,2026-11-17,completed
+996,Raleigh Micro-Hub,Downtown Raleigh Retail Zone,2026-11-16,2026-11-16,Commercial Delivery,2009,1012,2026-11-16,2026-11-16,completed
+997,Charlotte Maintenance Annex,Concord Micro-Hub 03,2026-11-16,2026-11-16,Field Service Call,2004,1013,2026-11-16,2026-11-16,completed
+998,High Point Industrial Park,Rocky Mount Distribution Center,2026-11-16,2026-11-16,Regional Transportation,2010,1015,2026-11-16,2026-11-16,completed
+999,Durham Station,Duke Medical Center Transit Plaza,2026-11-16,2026-11-16,Regional Transportation,2003,1017,2026-11-16,2026-11-16,completed
+1000,Raleigh Fulfillment Center,Durham Consolidation Hub,2026-11-16,2026-11-16,Commercial Delivery,2012,1019,2026-11-16,2026-11-16,completed
